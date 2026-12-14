@@ -28,7 +28,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Image Source="Resources/updater.png" Grid.RowSpan="5" StretchDirection="Both" VerticalAlignment="Stretch" Stretch="UniformToFill" />
-            <TextBlock Grid.Column="1" Style="{StaticResource MaterialDesignHeadlineTextBlock}" Margin="16 16 16 2">Control your PC</TextBlock>
+            <TextBlock Grid.Column="1" FontSize="22" FontWeight="Medium" Margin="16 16 16 2">Control your PC</TextBlock>
             <TextBlock Grid.Column="1" Grid.Row="1" TextWrapping="Wrap" Margin="16 0 16 8" Foreground="{DynamicResource MaterialDesignBodyLight}"
                            VerticalAlignment="Center">This tool helps you disable automatic updates on Windows 10 and Windows 11 using service controls, update policies, and pause settings.</TextBlock>
 
