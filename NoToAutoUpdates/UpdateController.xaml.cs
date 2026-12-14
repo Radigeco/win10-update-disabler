@@ -22,7 +22,9 @@ namespace UpdateControl
             var updateService = new UpdateService();
             var serviceState = updateService.GetServiceState(StaticConfigurationManager.GetValue("UpdateServiceName"));
             ServiceStatusLabel.Text = Enum.GetName(typeof(UpdateService.StartupState), serviceState);
-            if (serviceState == UpdateService.StartupState.Disabled)
+            if (serviceState == UpdateService.StartupState.Disabled ||
+                serviceState == UpdateService.StartupState.Error ||
+                serviceState == UpdateService.StartupState.Refused)
             {
                 ServiceStatusIcon.Kind = PackIconKind.Alert;
                 ServiceStatusIcon.Foreground = ConvertFromHexToBrush("#AD1457");

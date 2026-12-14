@@ -13,16 +13,16 @@ namespace UpdateControl
             DefaultAppSettings = new Dictionary<string, string>
             {
                 {"StopUpdate","sc stop wuauserv" },
-                {"DisableUpdate","sc config wuauserv start=disabled" },
+                {"DisableUpdate","sc config wuauserv start= disabled" },
                 {"StopOrchestrator","sc stop UsoSvc" },
-                {"DisableOrchestrator","sc config UsoSvc start=disabled" },
-                {"EnableUpdate","sc config wuauserv start=demand" },
+                {"DisableOrchestrator","sc config UsoSvc start= disabled" },
+                {"EnableUpdate","sc config wuauserv start= demand" },
                 {"StartUpdate","sc start wuauserv" },
-                {"EnableOrchestrator","sc config UsoSvc start=demand" },
+                {"EnableOrchestrator","sc config UsoSvc start= demand" },
                 {"StartOrchestrator","sc start UsoSvc" },
                 {"UpdateServiceName","wuauserv" },
                 {"LinkedinProfilePage","https://www.linkedin.com/in/attila-g%C3%A1l-5b6b86b0/" },
-                {"GithubPage","https://github.com/Radigeco" },
+                {"GithubPage","https://github.com/Radigeco/win10-update-disabler" },
             };
         }
 
