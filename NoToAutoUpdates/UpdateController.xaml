@@ -30,12 +30,12 @@
             <Image Source="Resources/updater.png" Grid.RowSpan="5" StretchDirection="Both" VerticalAlignment="Stretch" Stretch="UniformToFill" />
             <TextBlock Grid.Column="1" Style="{StaticResource MaterialDesignHeadlineTextBlock}" Margin="16 16 16 2">Control your PC</TextBlock>
             <TextBlock Grid.Column="1" Grid.Row="1" TextWrapping="Wrap" Margin="16 0 16 8" Foreground="{DynamicResource MaterialDesignBodyLight}"
-                           VerticalAlignment="Center">This tool helps you disable the nasty auto-updates built into Windows 10. To disable it, just click the "Disable" button, if it does not work, run the application as administrator.</TextBlock>
+                           VerticalAlignment="Center">This tool helps you disable automatic updates on Windows 10 and Windows 11 using service controls, update policies, and pause settings.</TextBlock>
 
             <Border Grid.Column="1" Grid.Row="2" BorderThickness="0 1 0 0" BorderBrush="{DynamicResource MaterialDesignDivider}" Margin="0 8 0 0">
                 <Grid Margin="8">
                     <Button Style="{DynamicResource MaterialDesignFlatButton}" HorizontalAlignment="Left"
-                                x:Name="Status" >
+                                x:Name="Status" Click="RefreshStatus_Click" ToolTip="Click to refresh status" >
                         <StackPanel Orientation="Horizontal">
                             <!--<materialDesign:PackIcon Kind="Information" />-->
                             <TextBlock Margin="8 0 0 0" VerticalAlignment="Center">Service status:</TextBlock>
@@ -55,21 +55,29 @@
                     <Button Style="{DynamicResource MaterialDesignFlatButton}" HorizontalAlignment="Left"
                             x:Name="GitHubButton" Click="GitHubButton_Click" >
                         <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="GithubCircle" />
-                            <TextBlock Margin="8 0 0 0" VerticalAlignment="Center">GitHub</TextBlock>
+                            <materialDesign:PackIcon Kind="Github" />
+                            <TextBlock Margin="4 0 0 0" VerticalAlignment="Center">GitHub</TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{DynamicResource MaterialDesignFlatButton}" HorizontalAlignment="Center"
+                            x:Name="WinUpdateButton" Click="WindowsUpdateSettings_Click" ToolTip="Open Windows Update Settings" >
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Update" />
+                            <TextBlock Margin="4 0 0 0" VerticalAlignment="Center">Settings</TextBlock>
                         </StackPanel>
                     </Button>
                     <Button Style="{DynamicResource MaterialDesignFlatButton}" HorizontalAlignment="Right"
                             x:Name="LinkedinButton" Click="LinkedinButton_Click" >
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon Kind="Linkedin" />
-                            <TextBlock Margin="8 0 0 0" VerticalAlignment="Center">LinkedIn</TextBlock>
+                            <TextBlock Margin="4 0 0 0" VerticalAlignment="Center">LinkedIn</TextBlock>
                         </StackPanel>
                     </Button>
                 </Grid>
             </Border>
             <Button Content="Disable" x:Name="Disable" Grid.Column="1" HorizontalAlignment="Left" Margin="23,134,0,0" Grid.Row="1" VerticalAlignment="Top" Width="85" Click="Disable_Click" />
             <Button Content="Enable" x:Name="Enable" Grid.Column="1" HorizontalAlignment="Left" Margin="144,134,0,0" Grid.Row="1" VerticalAlignment="Top" Width="85" Click="Enable_Click" />
+            <materialDesign:Snackbar x:Name="StatusSnackbar" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="8,0,8,4" />
 
         </Grid>
     </Grid>
