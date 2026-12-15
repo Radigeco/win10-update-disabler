@@ -12,73 +12,160 @@
         TextOptions.TextRenderingMode="Auto"
         Background="{DynamicResource MaterialDesignPaper}"
         FontFamily="{DynamicResource MaterialDesignFont}"
-        Title="Update Control by Attila Gál" Height="362.448" Width="464.225"
-        ResizeMode="NoResize">
+        Title="Update Control by Attila Gál"
+        Width="560"
+        Height="390"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="185" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-        <Grid VerticalAlignment="Stretch" >
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="200" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Image Source="Resources/updater.png" Grid.RowSpan="5" StretchDirection="Both" VerticalAlignment="Stretch" Stretch="UniformToFill" />
-            <TextBlock Grid.Column="1" FontSize="22" FontWeight="Medium" Margin="16 16 16 2">Control your PC</TextBlock>
-            <TextBlock Grid.Column="1" Grid.Row="1" TextWrapping="Wrap" Margin="16 0 16 8" Foreground="{DynamicResource MaterialDesignBodyLight}"
-                           VerticalAlignment="Center">This tool helps you disable automatic updates on Windows 10 and Windows 11 using service controls, update policies, and pause settings.</TextBlock>
+        <Image Source="resources/updater.png"
+               Grid.RowSpan="4"
+               StretchDirection="Both"
+               VerticalAlignment="Stretch"
+               Stretch="UniformToFill" />
 
-            <Border Grid.Column="1" Grid.Row="2" BorderThickness="0 1 0 0" BorderBrush="{DynamicResource MaterialDesignDivider}" Margin="0 8 0 0">
-                <Grid Margin="8">
-                    <Button Style="{DynamicResource MaterialDesignFlatButton}" HorizontalAlignment="Left"
-                                x:Name="Status" Click="RefreshStatus_Click" ToolTip="Click to refresh status" >
-                        <StackPanel Orientation="Horizontal">
-                            <!--<materialDesign:PackIcon Kind="Information" />-->
-                            <TextBlock Margin="8 0 0 0" VerticalAlignment="Center">Service status:</TextBlock>
-                        </StackPanel>
-                    </Button>
-                    <Button Style="{DynamicResource MaterialDesignFlatButton}" HorizontalAlignment="Right"
-                                x:Name="LinkedinButtonz" >
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="CheckboxMarkedCircle" x:Name="ServiceStatusIcon" Foreground="#00BCD4"/>
-                            <TextBlock x:Name="ServiceStatusLabel" Margin="8 0 0 0" VerticalAlignment="Center">Running</TextBlock>
-                        </StackPanel>
-                    </Button>
+        <TextBlock Grid.Column="1"
+                   Grid.Row="0"
+                   FontSize="22"
+                   FontWeight="Medium"
+                   Margin="20,18,20,4">Control your PC</TextBlock>
+
+        <Grid Grid.Column="1" Grid.Row="1" Margin="20,4,20,8">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock TextWrapping="Wrap"
+                           Foreground="{DynamicResource MaterialDesignBodyLight}"
+                           LineHeight="19"
+                           Margin="0,0,0,18">
+                    Disable or re-enable automatic Windows 10 &amp; 11 updates using service controls, update policies, and pause settings.
+                </TextBlock>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="Disable"
+                            Grid.Column="0"
+                            Content="Disable"
+                            Height="36"
+                            Style="{DynamicResource MaterialDesignRaisedButton}"
+                            Click="Disable_Click" />
+                    <Button x:Name="Enable"
+                            Grid.Column="2"
+                            Content="Enable"
+                            Height="36"
+                            Style="{DynamicResource MaterialDesignOutlinedButton}"
+                            Click="Enable_Click" />
                 </Grid>
-            </Border>
-            <Border Grid.Column="1" Grid.Row="3" BorderThickness="0 1 0 0" BorderBrush="{DynamicResource MaterialDesignDivider}">
-                <Grid Margin="8">
-                    <Button Style="{DynamicResource MaterialDesignFlatButton}" HorizontalAlignment="Left"
-                            x:Name="GitHubButton" Click="GitHubButton_Click" >
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="Github" />
-                            <TextBlock Margin="4 0 0 0" VerticalAlignment="Center">GitHub</TextBlock>
-                        </StackPanel>
-                    </Button>
-                    <Button Style="{DynamicResource MaterialDesignFlatButton}" HorizontalAlignment="Center"
-                            x:Name="WinUpdateButton" Click="WindowsUpdateSettings_Click" ToolTip="Open Windows Update Settings" >
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="Update" />
-                            <TextBlock Margin="4 0 0 0" VerticalAlignment="Center">Settings</TextBlock>
-                        </StackPanel>
-                    </Button>
-                    <Button Style="{DynamicResource MaterialDesignFlatButton}" HorizontalAlignment="Right"
-                            x:Name="LinkedinButton" Click="LinkedinButton_Click" >
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="Linkedin" />
-                            <TextBlock Margin="4 0 0 0" VerticalAlignment="Center">LinkedIn</TextBlock>
-                        </StackPanel>
-                    </Button>
-                </Grid>
-            </Border>
-            <Button Content="Disable" x:Name="Disable" Grid.Column="1" HorizontalAlignment="Left" Margin="23,134,0,0" Grid.Row="1" VerticalAlignment="Top" Width="85" Click="Disable_Click" />
-            <Button Content="Enable" x:Name="Enable" Grid.Column="1" HorizontalAlignment="Left" Margin="144,134,0,0" Grid.Row="1" VerticalAlignment="Top" Width="85" Click="Enable_Click" />
-            <materialDesign:Snackbar x:Name="StatusSnackbar" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="8,0,8,4" />
 
+                <StackPanel x:Name="AdminWarningPanel"
+                            Visibility="Collapsed"
+                            Margin="0,12,0,0">
+                    <TextBlock FontSize="12"
+                               Foreground="#C62828"
+                               TextWrapping="Wrap"
+                               Text="Administrator privileges required to change Windows Update settings." />
+                    <Button x:Name="RestartAdminButton"
+                            Content="Restart as Administrator"
+                            HorizontalAlignment="Left"
+                            Margin="-8,4,0,0"
+                            Padding="8,2"
+                            Style="{DynamicResource MaterialDesignFlatButton}"
+                            Click="RestartAsAdmin_Click" />
+                </StackPanel>
+            </StackPanel>
+
+            <materialDesign:Snackbar x:Name="StatusSnackbar"
+                                     VerticalAlignment="Bottom"
+                                     HorizontalAlignment="Center"
+                                     Margin="0,0,0,2" />
         </Grid>
+
+        <Border Grid.Column="1"
+                Grid.Row="2"
+                BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource MaterialDesignDivider}">
+            <Grid Margin="12,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="Status"
+                        Grid.Column="0"
+                        Style="{DynamicResource MaterialDesignFlatButton}"
+                        Padding="8,4"
+                        Click="RefreshStatus_Click"
+                        ToolTip="Click to refresh status">
+                    <TextBlock VerticalAlignment="Center">Service status:</TextBlock>
+                </Button>
+                <Button x:Name="StatusValueButton"
+                        Grid.Column="1"
+                        Style="{DynamicResource MaterialDesignFlatButton}"
+                        HorizontalAlignment="Right"
+                        Padding="8,4"
+                        Click="RefreshStatus_Click"
+                        ToolTip="{Binding Text, ElementName=ServiceStatusLabel}">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon x:Name="ServiceStatusIcon"
+                                                 Kind="CheckboxMarkedCircle"
+                                                 VerticalAlignment="Center"
+                                                 Foreground="#00BCD4" />
+                        <TextBlock x:Name="ServiceStatusLabel"
+                                   Margin="6,0,0,0"
+                                   VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="Checking..." />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="1"
+                Grid.Row="3"
+                BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource MaterialDesignDivider}">
+            <UniformGrid Columns="3" Margin="8,4">
+                <Button x:Name="GitHubButton"
+                        Style="{DynamicResource MaterialDesignFlatButton}"
+                        Padding="6,4"
+                        Click="GitHubButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Github" VerticalAlignment="Center" />
+                        <TextBlock Margin="5,0,0,0" VerticalAlignment="Center">GitHub</TextBlock>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="WinUpdateButton"
+                        Style="{DynamicResource MaterialDesignFlatButton}"
+                        Padding="6,4"
+                        Click="WindowsUpdateSettings_Click"
+                        ToolTip="Open Windows Update Settings">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Update" VerticalAlignment="Center" />
+                        <TextBlock Margin="5,0,0,0" VerticalAlignment="Center">Settings</TextBlock>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="LinkedinButton"
+                        Style="{DynamicResource MaterialDesignFlatButton}"
+                        Padding="6,4"
+                        Click="LinkedinButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Linkedin" VerticalAlignment="Center" />
+                        <TextBlock Margin="5,0,0,0" VerticalAlignment="Center">LinkedIn</TextBlock>
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+        </Border>
     </Grid>
 </Window>

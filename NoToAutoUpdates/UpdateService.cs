@@ -1,22 +1,46 @@
 ﻿using System;
 using System.Management;
+using System.Security.Principal;
 using Microsoft.Win32;
 
 namespace UpdateControl
 {
     public class UpdateService
     {
+        public static bool IsRunningAsAdministrator()
+        {
+            try
+            {
+                using (var identity = WindowsIdentity.GetCurrent())
+                {
+                    var principal = new WindowsPrincipal(identity);
+                    return principal.IsInRole(WindowsBuiltInRole.Administrator);
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         private const string AuPolicyKey = @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU";
         private const string UxSettingsKey = @"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings";
         private const string PauseUntilUtc = "2036-12-31T23:59:59Z";
 
-        private static void RunCommand(CommandLineProcessCreator creator, string command)
+        private static void RunCommand(CommandLineProcessCreator creator, string command, params int[] allowedExitCodes)
         {
             using (var process = creator.CreateService(command))
             {
                 process.Start();
-                process.StandardOutput.ReadToEnd();
+                string output = process.StandardOutput.ReadToEnd();
                 process.WaitForExit();
+
+                int code = process.ExitCode;
+                if (allowedExitCodes == null || allowedExitCodes.Length == 0)
+                    allowedExitCodes = new[] { 0 };
+
+                if (Array.IndexOf(allowedExitCodes, code) < 0)
+                    throw new InvalidOperationException($"Command '{command}' exited with code {code}: {output.Trim()}");
             }
         }
 
@@ -62,10 +86,10 @@ namespace UpdateControl
         public void DisableUpdates()
         {
             var creator = new CommandLineProcessCreator();
-            RunCommand(creator, StaticConfigurationManager.GetValue("StopUpdate"));
-            RunCommand(creator, StaticConfigurationManager.GetValue("DisableUpdate"));
-            RunCommand(creator, StaticConfigurationManager.GetValue("StopOrchestrator"));
-            RunCommand(creator, StaticConfigurationManager.GetValue("DisableOrchestrator"));
+            RunCommand(creator, StaticConfigurationManager.GetValue("StopUpdate"), 0, 1062);
+            RunCommand(creator, StaticConfigurationManager.GetValue("DisableUpdate"), 0);
+            RunCommand(creator, StaticConfigurationManager.GetValue("StopOrchestrator"), 0, 1062);
+            RunCommand(creator, StaticConfigurationManager.GetValue("DisableOrchestrator"), 0);
             SetUpdatePolicies(true);
         }
 
@@ -73,10 +97,10 @@ namespace UpdateControl
         {
             SetUpdatePolicies(false);
             var creator = new CommandLineProcessCreator();
-            RunCommand(creator, StaticConfigurationManager.GetValue("EnableUpdate"));
-            RunCommand(creator, StaticConfigurationManager.GetValue("StartUpdate"));
-            RunCommand(creator, StaticConfigurationManager.GetValue("EnableOrchestrator"));
-            RunCommand(creator, StaticConfigurationManager.GetValue("StartOrchestrator"));
+            RunCommand(creator, StaticConfigurationManager.GetValue("EnableUpdate"), 0);
+            RunCommand(creator, StaticConfigurationManager.GetValue("StartUpdate"), 0, 1056);
+            RunCommand(creator, StaticConfigurationManager.GetValue("EnableOrchestrator"), 0);
+            RunCommand(creator, StaticConfigurationManager.GetValue("StartOrchestrator"), 0, 1056);
         }
 
         private static bool ArePoliciesOrPauseActive()

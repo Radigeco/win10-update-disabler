@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using System.Windows;
@@ -12,10 +13,20 @@ namespace UpdateControl
     /// </summary>
     public partial class UpdateController : Window
     {
+        private readonly bool _isAdmin;
+
         public UpdateController()
         {
             InitializeComponent();
-            StatusSnackbar.MessageQueue = new SnackbarMessageQueue(TimeSpan.FromSeconds(2.5));
+            StatusSnackbar.MessageQueue = new SnackbarMessageQueue(TimeSpan.FromSeconds(3));
+            _isAdmin = UpdateService.IsRunningAsAdministrator();
+            if (!_isAdmin)
+            {
+                Disable.IsEnabled = false;
+                Enable.IsEnabled = false;
+                AdminWarningPanel.Visibility = Visibility.Visible;
+                Notify("Run as Administrator to enable controls");
+            }
             UpdateServiceStateLabel();
         }
 
@@ -40,9 +51,10 @@ namespace UpdateControl
 
         private void SetBusy(bool busy)
         {
-            Disable.IsEnabled = !busy;
-            Enable.IsEnabled = !busy;
+            Disable.IsEnabled = !busy && _isAdmin;
+            Enable.IsEnabled = !busy && _isAdmin;
             Status.IsEnabled = !busy;
+            StatusValueButton.IsEnabled = !busy;
             if (busy)
                 ServiceStatusLabel.Text = "Working...";
         }
@@ -65,6 +77,30 @@ namespace UpdateControl
         private void WindowsUpdateSettings_Click(object sender, RoutedEventArgs e)
         {
             Process.Start(new ProcessStartInfo("ms-settings:windowsupdate") { UseShellExecute = true });
+        }
+
+        private void RestartAsAdmin_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var exePath = Process.GetCurrentProcess().MainModule?.FileName;
+                if (string.IsNullOrEmpty(exePath))
+                {
+                    Notify("Unable to locate executable path.");
+                    return;
+                }
+
+                Process.Start(new ProcessStartInfo(exePath)
+                {
+                    UseShellExecute = true,
+                    Verb = "runas"
+                });
+                Application.Current.Shutdown();
+            }
+            catch (Win32Exception)
+            {
+                Notify("Elevation canceled by user.");
+            }
         }
 
         private void RefreshStatus_Click(object sender, RoutedEventArgs e)
